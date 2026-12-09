@@ -9,8 +9,6 @@ updates:
       day: wednesday
       time: "09:00"
       timezone: "Europe/Berlin"
-    open-pull-requests-limit: 10
-    target-branch: master
 
   - package-ecosystem: composer
     directory: "/"
@@ -19,5 +17,8 @@ updates:
       day: wednesday
       time: "09:00"
       timezone: "Europe/Berlin"
-    open-pull-requests-limit: 10
-    target-branch: master
+    versioning-strategy: increase
+    ignore:
+      # PHPUnit 12 and later require a newer PHP version than our 8.2 minimum.
+      - dependency-name: phpunit/phpunit
+        versions: [">=12"]
