@@ -1,4 +1,6 @@
-# Line
+---
+title: Line
+---
 
 
 A line consists of two points, i.e. instances of the

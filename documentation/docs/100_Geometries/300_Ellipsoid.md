@@ -1,4 +1,6 @@
-# Ellipsoid
+---
+title: Ellipsoid
+---
 
 An ellipsoid is a mathematically defined approximation of the earth's surface.
 

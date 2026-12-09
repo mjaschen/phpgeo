@@ -1,0 +1,3 @@
+[submodule "relearn"]
+	path = documentation/themes/relearn
+	url = https://github.com/McShelby/hugo-theme-relearn.git

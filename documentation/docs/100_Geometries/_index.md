@@ -1,4 +1,6 @@
-# Geometries
+---
+title: Geometries
+---
 
 _phpgeo_ provides several geometry classes:
 

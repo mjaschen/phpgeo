@@ -1,4 +1,6 @@
-# Distance and Length
+---
+title: Distance and Length
+---
 
 
 ## Distance Between Two Points (Vincenty's Formula)

@@ -1,4 +1,6 @@
-# Coordinate/Point
+---
+title: Coordinate/Point
+---
 
 The `Coordinate` class is the most important class of phpgeo and provides the
 base for all features. It's a representation of a geographic location (point)

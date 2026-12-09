@@ -1,4 +1,6 @@
-# Parsing and Input
+---
+title: Parsing and Input
+---
 
 The constructor for the `Coordinate` class accepts a pair of float values
 for creating an instance. Coordinates often come in formatted versions,

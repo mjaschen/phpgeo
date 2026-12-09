@@ -1,0 +1,3 @@
+{{- $title := partial "title.gotmpl" (dict "page" .) }}
+{{- $id := .Params.headingId | default ($title | plainify | anchorize) }}
+<h1 id="{{ $id }}">{{ with .Params.heading }}{{ $.RenderString . }}{{ else }}{{ $title }}{{ end }}</h1>

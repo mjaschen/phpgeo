@@ -1,4 +1,6 @@
-# Geofence
+---
+title: Geofence
+---
 
 _phpgeo_ has a polygon implementation which can be used to determinate
 if a geometry (point, line, polyline, polygon) is contained in it or not.

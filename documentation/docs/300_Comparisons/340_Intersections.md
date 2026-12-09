@@ -1,4 +1,6 @@
-## Intersection Checking
+---
+title: Intersection Checking
+---
 
 The `Intersection` helper checks whether two geometries intersect. It supports
 polygons, polylines, and lines, plus point-in-polygon checks.

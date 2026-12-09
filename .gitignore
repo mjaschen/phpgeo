@@ -8,5 +8,5 @@
 /docs/phpdox/
 /tools/
 /build/
-/documentation/.venv/
+/documentation/.hugo_build.lock
 .phpunit.result.cache

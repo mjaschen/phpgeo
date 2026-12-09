@@ -91,32 +91,32 @@ documentation with many examples!
 phpgeo provides the following features (follow the links for examples):
 
 - abstractions of several geometry
-  objects ([coordinate/point](https://phpgeo.marcusjaschen.de/Geometries/Coordinate.html),
-  [line](https://phpgeo.marcusjaschen.de/Geometries/Line.html),
-  [polyline/GPS track](https://phpgeo.marcusjaschen.de/Geometries/Polyline.html),
-  [polygon](https://phpgeo.marcusjaschen.de/Geometries/Polygon.html)
-- support for different [ellipsoids](https://phpgeo.marcusjaschen.de/Geometries/Ellipsoid.html), e.g. WGS-84
-- [length/distance/perimeter calculations](https://phpgeo.marcusjaschen.de/Calculations/Distance_and_Length.html)
+  objects ([coordinate/point](https://phpgeo.marcusjaschen.de/100_Geometries/110_Coordinate/),
+  [line](https://phpgeo.marcusjaschen.de/100_Geometries/120_Line/),
+  [polyline/GPS track](https://phpgeo.marcusjaschen.de/100_Geometries/130_Polyline/),
+  [polygon](https://phpgeo.marcusjaschen.de/100_Geometries/140_Polygon/)
+- support for different [ellipsoids](https://phpgeo.marcusjaschen.de/100_Geometries/300_Ellipsoid/), e.g. WGS-84
+- [length/distance/perimeter calculations](https://phpgeo.marcusjaschen.de/400_Calculations/410_Distance_and_Length/)
   with different implementations (Haversine, Vincenty)
-- [Geofence](https://phpgeo.marcusjaschen.de/Calculations/Geofence.html) calculation,
+- [Geofence](https://phpgeo.marcusjaschen.de/400_Calculations/440_Geofence/) calculation,
   i.e. answering the question "Is this point contained in that area/polygon?" and
-  other [intersection](https://phpgeo.marcusjaschen.de/Comparisons/Intersections.html) checks between different
+  other [intersection](https://phpgeo.marcusjaschen.de/300_Comparisons/340_Intersections/) checks between different
   geometries
-- [formatting and output](https://phpgeo.marcusjaschen.de/Formatting_and_Output/index.html) of geometry objects
+- [formatting and output](https://phpgeo.marcusjaschen.de/600_Formatting_and_Output/) of geometry objects
   (GeoJSON, nice strings, e. g. `18° 54′ 41″ -155° 40′ 42″`)
 - calculation
-  of [bearing angle between two points](https://phpgeo.marcusjaschen.de/Calculations/Bearing_and_Destination.html#page_Bearing-between-two-points)
+  of [bearing angle between two points](https://phpgeo.marcusjaschen.de/400_Calculations/420_Bearing_and_Destination/#bearing-between-two-points)
   (spherical or with Vincenty's formula)
 - calculation of
-  a [destination point for a given starting point](https://phpgeo.marcusjaschen.de/Calculations/Bearing_and_Destination.html#page_Destination-point-for-given-bearing-and-distance),
+  a [destination point for a given starting point](https://phpgeo.marcusjaschen.de/400_Calculations/420_Bearing_and_Destination/#destination-point-for-given-bearing-and-distance),
   bearing angle, and distance (spherical or with Vincenty's formula)
 - calculation of
-  the [perpendicular distance between a point and a line](https://phpgeo.marcusjaschen.de/Calculations/Perpendicular_Distance.html)
+  the [perpendicular distance between a point and a line](https://phpgeo.marcusjaschen.de/400_Calculations/430_Perpendicular_Distance/)
 - calculation of
-  the [Cardinal Distances between two points](https://phpgeo.marcusjaschen.de/Calculations/Cardinal_Distance.html)
-- getting segments of a [polyline](https://phpgeo.marcusjaschen.de/Geometries/Polyline.html#page_Segments)
-  /[polygon](https://phpgeo.marcusjaschen.de/Geometries/Polygon.html#page_Segments),
-- [reversing direction](https://phpgeo.marcusjaschen.de/Geometries/Polygon.html#page_Reverse-Direction)
+  the [Cardinal Distances between two points](https://phpgeo.marcusjaschen.de/400_Calculations/425_Cardinal_Distance/)
+- getting segments of a [polyline](https://phpgeo.marcusjaschen.de/100_Geometries/130_Polyline/#segments)
+  /[polygon](https://phpgeo.marcusjaschen.de/100_Geometries/140_Polygon/#segments),
+- [reversing direction](https://phpgeo.marcusjaschen.de/100_Geometries/140_Polygon/#reverse-direction)
   of polyline/polygon
 
 ## Examples/Usage

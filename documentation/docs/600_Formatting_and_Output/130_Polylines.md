@@ -1,4 +1,6 @@
-# Formatting Polylines
+---
+title: Formatting Polylines
+---
 
 You can format a polyline in different styles.
 

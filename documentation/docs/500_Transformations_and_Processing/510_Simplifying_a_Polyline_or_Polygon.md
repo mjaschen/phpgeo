@@ -1,4 +1,6 @@
-# Simplifying a polyline/polygon
+---
+title: Simplifying a polyline/polygon
+---
 
 
 Polylines and polygons can be simplified to save storage space or bandwidth.
@@ -87,4 +89,4 @@ simplification was done with the Delta-Bearing Algorithm with a threshold angle
 of 20 degrees. The original polyline is painted in blue, the simplified polyline
 is magenta.
 
-![Delta-Bearing simplifying](simplify.png)
+![Delta-Bearing simplifying](500_Transformations_and_Processing/simplify.png)

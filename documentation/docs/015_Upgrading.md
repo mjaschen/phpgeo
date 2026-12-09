@@ -1,4 +1,6 @@
-# Upgrading phpgeo
+---
+title: Upgrading phpgeo
+---
 
 ### Upgrade from phpgeo 5.x to phpgeo 6.x
 
@@ -20,16 +22,16 @@ and what you need to do to upgrade your code.
 
 ## Upgrade from phpgeo 4.x to phpgeo 5.x
 
-### Requirements
+### Requirements {#requirements_1}
 
 - *phpgeo* 5.x requires at least PHP 8.1.
 
-### Update phpgeo
+### Update phpgeo {#update-phpgeo_1}
 
 - run `composer require mjaschen/phpgeo:^5.0` or
 - update the version constraint in your `composer.json` to `^5.0` and run `composer update`
 
-### Update Your Code
+### Update Your Code {#update-your-code_1}
 
 `setPoint1()` and `setPoint2()` methods were removed from `Line` – the `Line` class now is immutable. Use the constructor to create a new instance of `Line`.
 
@@ -37,16 +39,16 @@ There are some new deprecations introduced in 5.0, please see the [change log](h
 
 ## Upgrade from phpgeo 3.x to phpgeo 4.x
 
-### Requirements
+### Requirements {#requirements_2}
 
 - *phpgeo* 4.x requires at least PHP 7.3 and fully supports PHP 8
 
-### Update phpgeo
+### Update phpgeo {#update-phpgeo_2}
 
 - run `composer require mjaschen/phpgeo:^4.0` or
 - update the version constraint in your `composer.json` to `^4.0` and run `composer update`
 
-### Update Your Code
+### Update Your Code {#update-your-code_2}
 
 - Setters in `DMS` and `Line` classes are deprecated and will be removed
   with the next release. Use constructor arguments instead.
@@ -55,16 +57,16 @@ No breaking changes were introduced with *phpgeo* 3.0.
 
 ## Upgrade from phpgeo 2.x to phpgeo 3.x
 
-### Requirements
+### Requirements {#requirements_3}
 
 - *phpgeo* 3.x requires at least PHP 7.2
 
-### Update phpgeo
+### Update phpgeo {#update-phpgeo_3}
 
 - run `composer require mjaschen/phpgeo:^3.0` or
 - update the version constraint in your `composer.json` to `^3.0` and run `composer update`
 
-### Update Your Code
+### Update Your Code {#update-your-code_3}
 
 The result of `Ellipsoid::getName()` for the built-in *WGS-84* ellipsoid returned `World␣Geodetic␣System␣␣1984` in *phpgeo* 2.x (two space characters before `1984`). Starting with *phpgeo* 3.0, the result is `World␣Geodetic␣System␣1984` (single space character before `1984`). Please verify that your code is still working if you're using that result.
 

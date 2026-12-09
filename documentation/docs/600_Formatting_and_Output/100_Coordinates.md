@@ -1,4 +1,6 @@
-# Formatting Coordinates
+---
+title: Formatting Coordinates
+---
 
 You can format a coordinate in different styles.
 
