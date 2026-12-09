@@ -1,4 +1,6 @@
-# Formatting Polygons
+---
+title: Formatting Polygons
+---
 
 You can format a polygon in different styles.
 

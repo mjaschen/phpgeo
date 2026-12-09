@@ -1,4 +1,9 @@
-# What is *phpgeo?*
+---
+title: What is phpgeo?
+description: A Simple Yet Powerful Geo Library for PHP
+params:
+  heading: What is *phpgeo?*
+---
 
 *phpgeo* is a small PHP library which provides abstractions to geographical
 coordinates (including support for different ellipsoids), polylines

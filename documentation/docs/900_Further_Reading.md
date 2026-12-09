@@ -1,4 +1,8 @@
-# Further Reading / Sources
+---
+title: Further Reading / Sources
+params:
+  headingId: further-reading-sources
+---
 
 - [Movable Type Scripts](https://www.movable-type.co.uk/scripts/latlong.html)
 - [Aviation Formulary V1.24 by Ed Williams](https://www.edwilliams.org/ftp/avsig/avform.txt)

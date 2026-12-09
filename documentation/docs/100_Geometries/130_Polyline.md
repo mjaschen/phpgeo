@@ -1,4 +1,6 @@
-# Polyline
+---
+title: Polyline
+---
 
 
 A polyline consists of an ordered list of locations, i.e. instances of

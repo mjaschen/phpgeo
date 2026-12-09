@@ -1,4 +1,6 @@
-## Same Point Comparison
+---
+title: Same Point Comparison
+---
 
 It's possible to check if two points describe the same location – and optionally allow an error margin.
 

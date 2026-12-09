@@ -1,4 +1,6 @@
-# Bearing and Destination
+---
+title: Bearing and Destination
+---
 
 
 phpgeo can be used to calculate the bearing between two points and to

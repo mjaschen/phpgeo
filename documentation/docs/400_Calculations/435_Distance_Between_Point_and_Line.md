@@ -1,4 +1,6 @@
-# Distance Between a Point and a Line
+---
+title: Distance Between a Point and a Line
+---
 
 It's possible to calculate the shortest distance between a point and a
 [`Line`](../100_Geometries/120_Line.md). As [`Polyline`](../100_Geometries/130_Polyline.md)
@@ -12,7 +14,7 @@ located in such a way that the nearest distance to the line is the distance betw
 any of the end points, so the actual distance is the perpendicular distance between *Q*
 and the line.
 
-![Point to Line Distance](point-to-line-distance.png)
+![Point to Line Distance](400_Calculations/point-to-line-distance.png)
 
 ## Example
 

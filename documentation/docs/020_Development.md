@@ -1,4 +1,6 @@
-# Development
+---
+title: Development
+---
 
 ## Run Tests
 
@@ -52,22 +54,22 @@ version you want to test, then run `composer ci`.
 
 ## Creating the documentation
 
-*phpgeo's* documentation is generated with [Material for
-MkDocs](https://squidfunk.github.io/mkdocs-material/) from Markdown files. The
-`Makefile` provides a helper target for generating the complete documentation:
+*phpgeo's* documentation uses [Hugo](https://gohugo.io/) and the
+[Relearn theme](https://mcshelby.github.io/hugo-theme-relearn/) for its sidebar,
+search, and code examples. Install [Hugo 0.171.2](https://github.com/gohugoio/hugo/releases/tag/v0.171.2)
+and initialize the pinned theme in your checkout.
+
+```shell
+git submodule update --init
+```
+
+Build the static site into `build/documentation`.
 
 ```shell
 make docs
 ```
 
-The documentation project is managed with [uv](https://docs.astral.sh/uv/). To
-install its locked dependencies directly, run:
-
-```shell
-uv sync --directory documentation --frozen
-```
-
-To preview the site locally with live reload:
+To preview the site at `http://localhost:8000` with live reload, run the following.
 
 ```shell
 make serve-docs

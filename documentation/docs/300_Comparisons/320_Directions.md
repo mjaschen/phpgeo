@@ -1,4 +1,6 @@
-## Directions
+---
+title: Directions
+---
 
 With the `Direction` class it's possible to determine if one point is north, east, south or west of another point.
 

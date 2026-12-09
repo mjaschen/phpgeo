@@ -1,4 +1,6 @@
-# Perpendicular Distance
+---
+title: Perpendicular Distance
+---
 
 The _perpendicular distance_ is defined as the shortest distance between a point
 a line (in the two-dimensional plane) respectively between a point and a
@@ -11,7 +13,7 @@ defined by a pair of coordinates.
 
 The distance between points *P* and *X* is the perpendicular distance in the following sketch:
 
-![perpendicular_distance](perpendicular-distance.png)
+![perpendicular_distance](400_Calculations/perpendicular-distance.png)
 
 ## Example
 

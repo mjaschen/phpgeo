@@ -16,6 +16,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -23,25 +25,13 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3.2.1
         with:
-          python-version: "3.12"
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v9.0.0
-        with:
-          enable-cache: true
-          cache-dependency-glob: documentation/uv.lock
-
-      - name: Install dependencies
-        working-directory: documentation
-        run: uv sync --frozen
+          hugo-version: "0.171.2"
 
       - name: Build Documentation
-        working-directory: documentation
-        run: |
-          uv run --frozen mkdocs build -d ../build/documentation
+        run: make docs
 
       - name: Login to GHCR
         uses: docker/login-action@v3

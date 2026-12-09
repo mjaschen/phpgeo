@@ -1,0 +1,177 @@
+baseURL: https://phpgeo.marcusjaschen.de/
+title: phpgeo
+locale: en
+theme: relearn
+contentDir: docs
+disablePathToLower: true
+disableKinds:
+- taxonomy
+- term
+- rss
+markup:
+  goldmark:
+    extensions:
+      extras:
+        subscript:
+          enable: true
+params:
+  disableExplicitIndexURLs: true
+  disableLandingPageButton: true
+  disableNextPrev: true
+  editURL: https://github.com/mjaschen/phpgeo/edit/main/documentation/docs/${FilePath}
+  sidebarmenus:
+  - type: menu
+    identifier: docs
+    main: true
+    disableTitle: true
+  sidebarfootermenus:
+  - type: menu
+    identifier: project
+    disableTitle: true
+  link:
+    errorlevel: error
+  image:
+    errorlevel: error
+menus:
+  docs:
+  - name: Home
+    weight: 10
+    pageRef: /
+  - name: Installation
+    weight: 20
+    pageRef: /010_Installation
+  - name: Upgrading
+    weight: 30
+    pageRef: /015_Upgrading
+  - name: Development
+    weight: 40
+    pageRef: /020_Development
+  - name: Geometries
+    weight: 50
+    identifier: geometries
+  - name: Overview
+    identifier: geometries-overview
+    weight: 10
+    parent: geometries
+    pageRef: /100_Geometries
+  - name: Coordinate
+    weight: 20
+    parent: geometries
+    pageRef: /100_Geometries/110_Coordinate
+  - name: Line
+    weight: 30
+    parent: geometries
+    pageRef: /100_Geometries/120_Line
+  - name: Polyline
+    weight: 40
+    parent: geometries
+    pageRef: /100_Geometries/130_Polyline
+  - name: Polygon
+    weight: 50
+    parent: geometries
+    pageRef: /100_Geometries/140_Polygon
+  - name: Bounds
+    weight: 60
+    parent: geometries
+    pageRef: /100_Geometries/200_Bounds
+  - name: Ellipsoid
+    weight: 70
+    parent: geometries
+    pageRef: /100_Geometries/300_Ellipsoid
+  - name: Comparisons
+    weight: 60
+    identifier: comparisons
+  - name: Same Point Comparison
+    weight: 10
+    parent: comparisons
+    pageRef: /300_Comparisons/310_Same_Point_Comparison
+  - name: Directions
+    weight: 20
+    parent: comparisons
+    pageRef: /300_Comparisons/320_Directions
+  - name: Intersections
+    weight: 30
+    parent: comparisons
+    pageRef: /300_Comparisons/340_Intersections
+  - name: Calculations
+    weight: 70
+    identifier: calculations
+  - name: Overview
+    identifier: calculations-overview
+    weight: 10
+    parent: calculations
+    pageRef: /400_Calculations
+  - name: Distance and Length
+    weight: 20
+    parent: calculations
+    pageRef: /400_Calculations/410_Distance_and_Length
+  - name: Bearing and Destination
+    weight: 30
+    parent: calculations
+    pageRef: /400_Calculations/420_Bearing_and_Destination
+  - name: Cardinal Distance
+    weight: 40
+    parent: calculations
+    pageRef: /400_Calculations/425_Cardinal_Distance
+  - name: Perpendicular Distance
+    weight: 50
+    parent: calculations
+    pageRef: /400_Calculations/430_Perpendicular_Distance
+  - name: Distance Between Point and Line
+    weight: 60
+    parent: calculations
+    pageRef: /400_Calculations/435_Distance_Between_Point_and_Line
+  - name: Geofence
+    weight: 70
+    parent: calculations
+    pageRef: /400_Calculations/440_Geofence
+  - name: Transformations and Processing
+    weight: 80
+    identifier: transformations-and-processing
+  - name: Overview
+    identifier: transformations-overview
+    weight: 10
+    parent: transformations-and-processing
+    pageRef: /500_Transformations_and_Processing
+  - name: Simplifying a Polyline or Polygon
+    weight: 20
+    parent: transformations-and-processing
+    pageRef: /500_Transformations_and_Processing/510_Simplifying_a_Polyline_or_Polygon
+  - name: Formatting and Output
+    weight: 90
+    identifier: formatting-and-output
+  - name: Overview
+    identifier: formatting-overview
+    weight: 10
+    parent: formatting-and-output
+    pageRef: /600_Formatting_and_Output
+  - name: Coordinates
+    weight: 20
+    parent: formatting-and-output
+    pageRef: /600_Formatting_and_Output/100_Coordinates
+  - name: Polylines
+    weight: 30
+    parent: formatting-and-output
+    pageRef: /600_Formatting_and_Output/130_Polylines
+  - name: Polygons
+    weight: 40
+    parent: formatting-and-output
+    pageRef: /600_Formatting_and_Output/140_Polygons
+  - name: Parsing and Input
+    weight: 100
+    identifier: parsing-and-input
+  - name: Overview
+    identifier: parsing-overview
+    weight: 10
+    parent: parsing-and-input
+    pageRef: /700_Parsing_and_Input
+  - name: Coordinates Parser
+    weight: 20
+    parent: parsing-and-input
+    pageRef: /700_Parsing_and_Input/110_Coordinates_Parser
+  - name: Further Reading
+    weight: 110
+    pageRef: /900_Further_Reading
+  project:
+  - name: mjaschen/phpgeo
+    url: https://github.com/mjaschen/phpgeo

@@ -1,4 +1,6 @@
-# Bounds
+---
+title: Bounds
+---
 
 Bounds describe an area which is defined by its north-eastern and south-western points.
 
@@ -26,4 +28,4 @@ $bounds = BoundsFactory::expandFromCenterCoordinate(
 
 The following image illustrates how the bounds (dashed line in red) are created:
 
-![bounds-factory](bounds-factory.png)
+![bounds-factory](100_Geometries/bounds-factory.png)

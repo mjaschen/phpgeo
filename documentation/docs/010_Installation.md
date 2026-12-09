@@ -1,4 +1,6 @@
-# Getting phpgeo
+---
+title: Getting phpgeo
+---
 
 ## Requirements
 

@@ -2,24 +2,16 @@ UPLOAD_HOST=phpgeo.marcusjaschen.de
 UPLOAD_PATH=phpgeo.marcusjaschen.de
 
 PHP ?= php
-UV ?= uv
+HUGO ?= hugo
 
 .PHONY: docs
-docs: daux
-
-.PHONY: daux
-daux:
+docs:
 	rm -Rf build/documentation
-	mkdir -p build/documentation
-	cd documentation && \
-		$(UV) sync --frozen && \
-		$(UV) run --frozen mkdocs build -d ../build/documentation
+	$(HUGO) --source documentation --destination ../build/documentation --minify --printPathWarnings --panicOnWarning
 
 .PHONY: serve-docs
 serve-docs:
-	cd documentation && \
-		$(UV) sync --frozen && \
-		$(UV) run --frozen mkdocs serve -f mkdocs.yml --livereload --watch docs --watch mkdocs.yml
+	$(HUGO) server --source documentation --port 8000 --disableFastRender --renderToMemory
 
 .PHONY: clean
 clean:

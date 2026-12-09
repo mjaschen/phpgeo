@@ -1,4 +1,6 @@
-# Coordinates Parser
+---
+title: Coordinates Parser
+---
 
 _phpgeo_ comes with a parser for several types of coordinate formats.
 The parser works as a factory which creates an instance of the

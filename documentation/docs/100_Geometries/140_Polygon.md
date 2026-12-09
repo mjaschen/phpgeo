@@ -1,4 +1,6 @@
-# Polygon
+---
+title: Polygon
+---
 
 
 A polygon consists of an ordered list of locations, i.e. instances of the
@@ -129,7 +131,7 @@ Polygon Area = 10044.905261 m², Perimeter = 400.000000 m
 
 It's possible to check if a geometry object (point, line, polyline,
 polygon) lies inside a polygon. The documentation can be found in
-the <<Geofence>> @TODO section.
+the [Geofence](../400_Calculations/440_Geofence.md) section.
 
 ## Reverse Direction
 

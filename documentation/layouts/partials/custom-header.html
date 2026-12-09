@@ -1,0 +1,3 @@
+{{- if and (in (slice "home" "page" "section") .Kind) (not (hasPrefix .Path "/_relearn")) }}
+    <link rel="canonical" href="{{ .Permalink }}">
+{{- end }}

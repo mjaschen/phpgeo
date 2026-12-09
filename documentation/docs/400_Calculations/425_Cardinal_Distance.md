@@ -1,11 +1,13 @@
-# Cardinal Distance Between Two Points
+---
+title: Cardinal Distance Between Two Points
+---
 
 The distances how far you have to go to one cardinal direction and eventually to another to reach the second point
-*P<sub>2</sub>* from the first one *P<sub>1</sub>* is called the Cardinal Distances.
+*P~2~* from the first one *P~1~* is called the Cardinal Distances.
 
 In the following example the Cardinal Distances are labeled *N* and *E:*
 
-![Cardinal Distance](cardinal-distance.png)
+![Cardinal Distance](400_Calculations/cardinal-distance.png)
 
 
 With *phpgeo* there are two ways to calculate the Cardinal Distances:
