@@ -102,6 +102,24 @@ class DecimalMinutesTest extends TestCase
         $this->assertEquals('-18° 54.68′ -155° 40.70′', $this->formatter->format($coordinate));
     }
 
+    public function testWholeMinutesAreCarriedOverToDegrees(): void
+    {
+        $this->formatter->setDigits(0);
+
+        $this->assertSame('19° 0′ -155° 41′', $this->formatter->format(new Coordinate(18.999999, -155.678268)));
+    }
+
+    public function testNegativeDigitsAreTreatedAsZero(): void
+    {
+        $coordinate = new Coordinate(18.911306, -155.999999);
+
+        foreach ([-1, -2] as $digits) {
+            $this->formatter->setDigits($digits);
+
+            $this->assertSame('18° 55′ -156° 0′', $this->formatter->format($coordinate));
+        }
+    }
+
     public function testSetDecimalPoint(): void
     {
         $coordinate = new Coordinate(- 18.911306, - 155.678268);
