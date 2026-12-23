@@ -3,6 +3,20 @@
 All notable changes to `mjaschen/phpgeo` will be documented in this file.
 Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
+## [6.0.6]
+
+### Fixed
+
+- `DMS` and `DecimalMinutes` now carry rounded values of 60 into the next
+  minute or degree instead of displaying 60 seconds or 60 minutes
+  ([#134](https://github.com/mjaschen/phpgeo/pull/134)).
+
+### Changed
+
+- `DecimalMinutes::setDigits()` now treats negative values as zero on all
+  supported PHP versions.
+- Migrated the documentation from MkDocs to Hugo.
+
 ## [6.0.5]
 
 ## Added
