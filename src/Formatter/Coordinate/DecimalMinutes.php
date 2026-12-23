@@ -83,9 +83,18 @@ class DecimalMinutes implements FormatterInterface
         return $this->unitType;
     }
 
+    /**
+     * Sets the number of decimal places for minutes. Negative values are
+     * treated as zero.
+     *
+     * The handling of negative values for the `decimals` argument of
+     * number_format() changed with PHP 8.3.
+     *
+     * @see https://www.php.net/manual/en/function.number-format.php
+     */
     public function setDigits(int $digits): DecimalMinutes
     {
-        $this->digits = $digits;
+        $this->digits = max(0, $digits);
 
         return $this;
     }
