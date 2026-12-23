@@ -97,42 +97,42 @@ class DMS implements FormatterInterface
         $lat = $coordinate->getLat();
         $lng = $coordinate->getLng();
 
-        $latValue = abs($lat);
-        $latDegrees = (int)$latValue;
-
-        $latMinutesDecimal = $latValue - $latDegrees;
-        $latMinutes = (int)(60 * $latMinutesDecimal);
-
-        $latSeconds = 60 * (60 * $latMinutesDecimal - $latMinutes);
-
-        $lngValue = abs($lng);
-        $lngDegrees = (int)$lngValue;
-
-        $lngMinutesDecimal = $lngValue - $lngDegrees;
-        $lngMinutes = (int)(60 * $lngMinutesDecimal);
-
-        $lngSeconds = 60 * (60 * $lngMinutesDecimal - $lngMinutes);
+        [$latDegrees, $latMinutes, $latSeconds] = $this->split($lat);
+        [$lngDegrees, $lngMinutes, $lngSeconds] = $this->split($lng);
 
         return sprintf(
             '%s%02d%s %02d%s %02d%s%s%s%s%03d%s %02d%s %02d%s%s',
             $this->getLatPrefix($lat),
-            abs($latDegrees),
+            $latDegrees,
             $this->units[$this->unitType]['deg'],
             $latMinutes,
             $this->units[$this->unitType]['min'],
-            round($latSeconds, 0),
+            $latSeconds,
             $this->units[$this->unitType]['sec'],
             $this->getLatSuffix($lat),
             $this->separator,
             $this->getLngPrefix($lng),
-            abs($lngDegrees),
+            $lngDegrees,
             $this->units[$this->unitType]['deg'],
             $lngMinutes,
             $this->units[$this->unitType]['min'],
-            round($lngSeconds, 0),
+            $lngSeconds,
             $this->units[$this->unitType]['sec'],
             $this->getLngSuffix($lng)
         );
+    }
+
+    /**
+     * Rounds the value to seconds before splitting it, so that the seconds
+     * and minutes are never 60.
+     *
+     * @return array{int, int, int} degrees, minutes, and seconds
+     */
+    private function split(float $value): array
+    {
+        $seconds = (int)round(abs($value) * 3600);
+
+        return [intdiv($seconds, 3600), intdiv($seconds, 60) % 60, $seconds % 60];
     }
 
     protected function getLatPrefix(float $lat): string
