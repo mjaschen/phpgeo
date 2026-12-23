@@ -110,4 +110,15 @@ class DecimalMinutesTest extends TestCase
 
         $this->assertEquals('-18° 54,678′ -155° 40,696′', $this->formatter->format($coordinate));
     }
+
+    public function testMinutesAreCarriedOverToDegrees(): void
+    {
+        $coordinate = new Coordinate(18.999999, - 155.999999);
+
+        $this->assertEquals('19° 0.000′ -156° 0.000′', $this->formatter->format($coordinate));
+
+        $this->formatter->setDigits(4);
+
+        $this->assertEquals('18° 59.9999′ -155° 59.9999′', $this->formatter->format($coordinate));
+    }
 }

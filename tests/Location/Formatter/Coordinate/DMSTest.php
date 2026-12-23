@@ -93,4 +93,11 @@ class DMSTest extends TestCase
 
         $this->assertEquals("-18° 54' 41\", -155° 40' 42\"", $this->formatter->format($coordinate));
     }
+
+    public function testSecondsAreCarriedOverToMinutesAndDegrees(): void
+    {
+        $this->assertEquals('19° 00′ 00″ -156° 00′ 00″', $this->formatter->format(new Coordinate(18.99999, -155.99999)));
+        $this->assertEquals('18° 31′ 00″ -000° 01′ 00″', $this->formatter->format(new Coordinate(18.51666, -0.01666)));
+        $this->assertEquals('90° 00′ 00″ 180° 00′ 00″', $this->formatter->format(new Coordinate(89.99999, 179.99999)));
+    }
 }

@@ -102,34 +102,43 @@ class DecimalMinutes implements FormatterInterface
         $lat = $coordinate->getLat();
         $lng = $coordinate->getLng();
 
-        $latValue = abs($lat);
-        $latDegrees = (int)$latValue;
-
-        $latMinutesDecimal = $latValue - $latDegrees;
-        $latMinutes = 60 * $latMinutesDecimal;
-
-        $lngValue = abs($lng);
-        $lngDegrees = (int)$lngValue;
-
-        $lngMinutesDecimal = $lngValue - $lngDegrees;
-        $lngMinutes = 60 * $lngMinutesDecimal;
+        [$latDegrees, $latMinutes] = $this->split($lat);
+        [$lngDegrees, $lngMinutes] = $this->split($lng);
 
         return sprintf(
             '%s%02d%s %s%s%s%s%s%03d%s %s%s%s',
             $this->getLatPrefix($lat),
-            abs($latDegrees),
+            $latDegrees,
             $this->units[$this->unitType]['deg'],
             number_format($latMinutes, $this->digits, $this->decimalPoint, $this->decimalPoint),
             $this->units[$this->unitType]['min'],
             $this->getLatSuffix($lat),
             $this->separator,
             $this->getLngPrefix($lng),
-            abs($lngDegrees),
+            $lngDegrees,
             $this->units[$this->unitType]['deg'],
             number_format($lngMinutes, $this->digits, $this->decimalPoint, $this->decimalPoint),
             $this->units[$this->unitType]['min'],
             $this->getLngSuffix($lng)
         );
+    }
+
+    /**
+     * Minutes which are rounded up to 60 are carried over to the degrees.
+     *
+     * @return array{int, float} degrees and minutes
+     */
+    private function split(float $value): array
+    {
+        $value = abs($value);
+        $degrees = (int)$value;
+        $minutes = round(60 * ($value - $degrees), $this->digits);
+
+        if ($minutes >= 60) {
+            return [$degrees + 1, 0.0];
+        }
+
+        return [$degrees, $minutes];
     }
 
     protected function getLatPrefix(float $lat): string
