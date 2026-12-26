@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Location\Utility;
 
 use Location\Coordinate;
+use Location\Distance\Haversine;
 use Location\Line;
 
 /**
@@ -46,7 +47,7 @@ class PerpendicularDistance
         $length = sqrt($normalizedX * $normalizedX + $normalizedY * $normalizedY + $normalizedZ * $normalizedZ);
 
         if ($length == 0.0) {
-            return 0;
+            return (new Haversine())->getDistance($point, $line->point1);
         }
 
         $normalizedX /= $length;
