@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Location\Bearing;
 
 use Location\Coordinate;
+use Location\Distance\Haversine;
 use PHPUnit\Framework\TestCase;
 
 class BearingSphericalTest extends TestCase
@@ -199,5 +200,30 @@ class BearingSphericalTest extends TestCase
 
         $this->assertEqualsWithDelta(-1.0, $destination->getLat(), 0.0001, '');
         $this->assertEqualsWithDelta(0.0, $destination->getLng(), 0.0001, '');
+    }
+
+    public function testIfCalculateDestinationAwayFromEquatorMatchesReferenceValues(): void
+    {
+        $bearingCalculator = new BearingSpherical();
+
+        $point = new Coordinate(52.5, 13.5);
+        $destination = $bearingCalculator->calculateDestination($point, 153, 56100);
+
+        // reference values calculated with LatLon.destinationPoint() from
+        // https://github.com/chrisveness/geodesy (radius = 6371009 m)
+
+        $this->assertEqualsWithDelta(52.049881, $destination->getLat(), 0.000001, '');
+        $this->assertEqualsWithDelta(13.872446, $destination->getLng(), 0.000001, '');
+    }
+
+    public function testIfCalculateDestinationMatchesGivenDistanceAndBearing(): void
+    {
+        $bearingCalculator = new BearingSpherical();
+
+        $point = new Coordinate(40.7128, -74.006);
+        $destination = $bearingCalculator->calculateDestination($point, 51, 5570000);
+
+        $this->assertEqualsWithDelta(5570000, $point->getDistance($destination, new Haversine()), 1, '');
+        $this->assertEqualsWithDelta(51, $bearingCalculator->calculateBearing($point, $destination), 0.0001, '');
     }
 }
