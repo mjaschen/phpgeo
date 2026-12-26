@@ -3,6 +3,13 @@
 All notable changes to `mjaschen/phpgeo` will be documented in this file.
 Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
+## [Unreleased]
+
+### Fixed
+
+- `BearingSpherical::calculateDestination()` returned a wrong longitude for
+  starting points away from the equator.
+
 ## [6.0.6]
 
 ### Fixed

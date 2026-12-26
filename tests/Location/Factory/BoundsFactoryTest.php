@@ -18,8 +18,8 @@ class BoundsFactoryTest extends TestCase
         $startCenter = new Coordinate(52, 13);
         $this->assertEquals(
             new Bounds(
-                new Coordinate(52.00063591099075, 12.998967101997957),
-                new Coordinate(51.999364079975535, 13.001032898002041)
+                new Coordinate(52.00063591099075, 12.998967087324775),
+                new Coordinate(51.999364079975535, 13.001032883328856)
             ),
             BoundsFactory::expandFromCenterCoordinate($startCenter, 100, new BearingSpherical())
         );
@@ -34,8 +34,8 @@ class BoundsFactoryTest extends TestCase
         $startCenter = new Coordinate(-52, -13);
         $this->assertEquals(
             new Bounds(
-                new Coordinate(-51.999364079975535, -13.001032898002041),
-                new Coordinate(-52.00063591099075, -12.998967101997957)
+                new Coordinate(-51.999364079975535, -13.001032883328856),
+                new Coordinate(-52.00063591099075, -12.998967087324775)
             ),
             BoundsFactory::expandFromCenterCoordinate($startCenter, 100, new BearingSpherical())
         );
@@ -53,8 +53,8 @@ class BoundsFactoryTest extends TestCase
         $startCenter = new Coordinate(52, 13);
         $this->assertEquals(
             new Bounds(
-                new Coordinate(51.999364079975535, 13.001032898002041),
-                new Coordinate(52.00063591099075, 12.998967101997957)
+                new Coordinate(51.999364079975535, 13.001032883328856),
+                new Coordinate(52.00063591099075, 12.998967087324775)
             ),
             BoundsFactory::expandFromCenterCoordinate($startCenter, -100, new BearingSpherical())
         );

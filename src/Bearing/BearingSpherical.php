@@ -72,7 +72,7 @@ class BearingSpherical implements BearingInterface
         $λ = deg2rad($point->getLng());
 
         $Φ = asin(sin($φ) * cos($D) + cos($φ) * sin($D) * cos($B));
-        $Λ = $λ + atan2(sin($B) * sin($D) * cos($φ), cos($D) - sin($φ) * sin($φ));
+        $Λ = $λ + atan2(sin($B) * sin($D) * cos($φ), cos($D) - sin($φ) * sin($Φ));
 
         return new Coordinate(rad2deg($Φ), rad2deg($Λ));
     }

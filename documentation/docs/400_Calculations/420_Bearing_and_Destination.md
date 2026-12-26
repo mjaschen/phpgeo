@@ -111,11 +111,11 @@ echo "Ellipsoidal: " . $destination2->format(new DecimalDegrees()) . PHP_EOL;
 The code above will produce the output below:
 
 ``` plaintext
-Spherical:   52.04988 13.87628
+Spherical:   52.04988 13.87245
 Ellipsoidal: 52.05020 13.87126
 ```
 
-Oh, look, what a [beautiful spot on earth](https://www.openstreetmap.org/?mlat=52.0499&mlon=13.8762#map=13/52.0499/13.8762) it is. ;-)
+Oh, look, what a [beautiful spot on earth](https://www.openstreetmap.org/?mlat=52.0499&mlon=13.8724#map=13/52.0499/13.8724) it is. ;-)
 
 ## Final Bearing for a calculated destination
 
