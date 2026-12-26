@@ -78,6 +78,23 @@ class SimplifyDouglasPeuckerTest extends TestCase
         $this->assertEquals($polyline, $simplified);
     }
 
+    public function testSimplifyClosedPolyline(): void
+    {
+        $points = [
+            new Coordinate(0.0, 0.0),
+            new Coordinate(0.0, 0.5),
+            new Coordinate(0.0, 1.0),
+            new Coordinate(1.0, 1.0),
+            new Coordinate(0.0, 0.0),
+        ];
+        $polyline = new Polyline();
+        $polyline->addPoints($points);
+
+        $simplified = (new SimplifyDouglasPeucker(1.0))->simplify($polyline);
+
+        $this->assertEquals([$points[0], $points[2], $points[3], $points[4]], $simplified->getPoints());
+    }
+
     public function testSimplifyPolygonFourPointsToThreePoints(): void
     {
         $polygon = new Polygon();
