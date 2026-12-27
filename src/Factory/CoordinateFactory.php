@@ -77,17 +77,23 @@ class CoordinateFactory implements GeometryFactoryInterface
         $regexp = '/(-?\d{1,2})°?\s+(\d{1,2}\.?\d*)[\'′]?[, ]\s*(-?\d{1,3})°?\s+(\d{1,2}\.?\d*)[\'′]?/u';
 
         if (preg_match($regexp, $string, $match) === 1) {
-            $latitude = (int)$match[1] >= 0
-                ? (int)$match[1] + (float)$match[2] / 60
-                : (int)$match[1] - (float)$match[2] / 60;
-            $longitude = (int)$match[3] >= 0
-                ? (int)$match[3] + (float)$match[4] / 60
-                : (int)$match[3] - (float)$match[4] / 60;
+            $latitude = self::degreesAndMinutesToDecimal($match[1], $match[2]);
+            $longitude = self::degreesAndMinutesToDecimal($match[3], $match[4]);
 
             return new Coordinate($latitude, $longitude, $ellipsoid);
         }
 
         return null;
+    }
+
+    /**
+     * The sign is taken from the string because it's lost for "-0" when casting to integer.
+     */
+    private static function degreesAndMinutesToDecimal(string $degrees, string $minutes): float
+    {
+        $decimal = abs((int)$degrees) + (float)$minutes / 60;
+
+        return str_starts_with($degrees, '-') ? -$decimal : $decimal;
     }
 
     /**

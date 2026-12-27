@@ -402,6 +402,27 @@ class CoordinateFactoryTest extends TestCase
         }
     }
 
+    #[DataProvider('dataIfFromStringKeepsTheSignOfZeroDegrees')]
+    public function testIfFromStringKeepsTheSignOfZeroDegrees(
+        float $expectedLat,
+        float $expectedLng,
+        string $string
+    ): void {
+        $coordinate = CoordinateFactory::fromString($string);
+
+        $this->assertEqualsWithDelta($expectedLat, $coordinate->getLat(), 0.0001);
+        $this->assertEqualsWithDelta($expectedLng, $coordinate->getLng(), 0.0001);
+    }
+
+    public static function dataIfFromStringKeepsTheSignOfZeroDegrees(): Generator
+    {
+        yield 'longitude, decimal minutes' => [51.5075, -0.125, '51 30.45, -0 7.5'];
+        yield 'latitude, decimal minutes' => [-0.5, 10.25, '-0 30.0, 10 15.0'];
+        yield 'both, with units' => [-0.5, -0.125, '-0° 30.000′ -000° 07.500′'];
+        yield 'longitude, seconds' => [51.5075, -0.125, '51° 30′ 27″ -000° 07′ 30″'];
+        yield 'positive' => [0.5, 0.125, '0 30.0, 0 7.5'];
+    }
+
     public function testIfInvalidFormatThrowsException(): void
     {
         $this->expectException(InvalidArgumentException::class);
