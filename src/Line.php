@@ -106,6 +106,13 @@ class Line implements GeometryLinesInterface
         $latMid = atan2($C->z, sqrt($C->x ** 2 + $C->y ** 2));
         $lngMid = $lng1 + atan2($C->y, $C->x);
 
+        // the midpoint of a line crossing the antimeridian can end up beyond ±180°
+        if ($lngMid > M_PI) {
+            $lngMid -= 2 * M_PI;
+        } elseif ($lngMid < -M_PI) {
+            $lngMid += 2 * M_PI;
+        }
+
         return new Coordinate(rad2deg($latMid), rad2deg($lngMid));
     }
 
