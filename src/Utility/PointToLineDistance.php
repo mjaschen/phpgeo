@@ -47,14 +47,14 @@ class PointToLineDistance
             $distancePointToLinePoint1 = $point->getDistance($linePoint1, $this->distanceCalculator);
             $distancePointToLinePoint2 = $point->getDistance($linePoint2, $this->distanceCalculator);
 
+            if (abs($distancePointToLinePoint1 - $distancePointToLinePoint2) < $this->epsilon) {
+                return $point->getDistance($lineMidPoint, $this->distanceCalculator);
+            }
+
             if ($distancePointToLinePoint1 <= $distancePointToLinePoint2) {
                 $iterationLine = new Line($linePoint1, $lineMidPoint);
             } else {
                 $iterationLine = new Line($lineMidPoint, $linePoint2);
-            }
-
-            if (abs($distancePointToLinePoint1 - $distancePointToLinePoint2) < $this->epsilon) {
-                return $point->getDistance($iterationLine->getMidpoint(), $this->distanceCalculator);
             }
 
             $iterationsCounter++;

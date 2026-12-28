@@ -148,4 +148,14 @@ class PointToLineDistanceTestHaversineTest extends TestCase
 
         $this->assertEqualsWithDelta(215, $this->pointToLineDistance->getDistance($point0a, $line), 1);
     }
+
+    public function testPointIsEquidistantFromBothEndsOfTheLine(): void
+    {
+        $line = new Line(new Coordinate(0, 0), new Coordinate(0, 10));
+        $point = new Coordinate(1, 5);
+
+        $expected = $point->getDistance(new Coordinate(0, 5), $this->haversine);
+
+        $this->assertEqualsWithDelta($expected, $this->pointToLineDistance->getDistance($point, $line), 0.01);
+    }
 }
