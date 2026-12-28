@@ -3,6 +3,13 @@
 All notable changes to `mjaschen/phpgeo` will be documented in this file.
 Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
+## [Unreleased]
+
+### Fixed
+
+- `PointToLineDistance` returned a distance that was too large for points
+  equidistant from both ends of the line.
+
 ## [6.0.6]
 
 ### Fixed
