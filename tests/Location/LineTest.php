@@ -129,6 +129,17 @@ class LineTest extends TestCase
 
         $line = new Line(new Coordinate(0.0, -178.0), new Coordinate(0.0, 179.0));
         $this->assertEquals(new Coordinate(0.0, -179.5), $line->getMidpoint());
+
+        $line = new Line(new Coordinate(0.0, 179.0), new Coordinate(0.0, -178.0));
+        $this->assertEqualsWithDelta(-179.5, $line->getMidpoint()->getLng(), 0.0001);
+
+        $line = new Line(new Coordinate(10.0, 175.0), new Coordinate(10.0, -170.0));
+        $this->assertEqualsWithDelta(10.08453, $line->getMidpoint()->getLat(), 0.0001);
+        $this->assertEqualsWithDelta(-177.5, $line->getMidpoint()->getLng(), 0.0001);
+
+        $line = new Line(new Coordinate(-20.0, -175.0), new Coordinate(-20.0, 170.0));
+        $this->assertEqualsWithDelta(-20.15874, $line->getMidpoint()->getLat(), 0.0001);
+        $this->assertEqualsWithDelta(177.5, $line->getMidpoint()->getLng(), 0.0001);
     }
 
     public function testIfGetIntermediatePointWorksAsExpected()
